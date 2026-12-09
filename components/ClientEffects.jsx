@@ -1,6 +1,6 @@
 "use client";
 
-// All browser-only behaviour: the scroll-driven journey, the phone menu and the reveal-on-scroll.
+// All browser-only behaviour: the scroll-driven journey, the phone stacking cards, the phone menu and the reveal-on-scroll.
 // Renders nothing; it attaches to the static markup the other components produce.
 import { useEffect } from "react";
 
@@ -58,8 +58,30 @@ export default function ClientEffects() {
       return el;
     });
 
+    // Phone: the verticals are stacking cards; as the next card slides over, the one underneath shrinks back.
+    const cards = [...document.querySelectorAll(".mcard")];
+    function updateCards() {
+      cards.forEach((card, k) => {
+        const next = cards[k + 1];
+        const top = parseFloat(getComputedStyle(card).top) || 0;
+        // Start the card's line and drawing only once the whole card is on screen
+        // (or, for a card taller than the screen, once it has reached its resting place).
+        if (!card.classList.contains("in")) {
+          const r = card.getBoundingClientRect();
+          if ((r.top >= 0 && r.bottom <= window.innerHeight + 1) || r.top <= top + 2) card.classList.add("in");
+        }
+        let s = 1;
+        if (next && !reduce) {
+          const nt = next.getBoundingClientRect().top;
+          s = 1 - 0.06 * clamp((window.innerHeight - nt) / (window.innerHeight - top - 14), 0, 1);
+        }
+        card.style.transform = s < 1 ? `scale(${s.toFixed(4)})` : "";
+      });
+    }
+
     function update() {
       const phone = phoneQuery.matches;
+      if (phone) { updateCards(); return; }
       const rect = journey.getBoundingClientRect();
       const span = journey.offsetHeight - window.innerHeight;
       const p = clamp(-rect.top / span, 0, 1);

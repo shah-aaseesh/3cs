@@ -116,6 +116,7 @@ img{max-width:100%}
 .stage{position:absolute;top:calc(50% - 480 * var(--u));left:calc((100vw - var(--sw)) / 2);height:calc(900 * var(--u))}
 .track{position:relative;width:calc(var(--sw) * 6);height:100%;will-change:transform}
 .mtext{display:none}
+.mcards{display:none}
 .chapnav{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:calc(40 * var(--u));font-size:20px}
 .num{opacity:.55;padding:6px 12px;transition:opacity .3s}.num:hover,.num.on{opacity:1}.num.on{font-weight:700}
 
@@ -304,6 +305,23 @@ img{max-width:100%}
   .mtext h2{margin:0;font-weight:700;font-size:25px;line-height:1.1}
   .mtext p{margin-top:10px!important;font-size:15.5px;line-height:1.42}
   .chapnav{bottom:10px;gap:4px;font-size:16px}
+
+  /* journey on phones: the six verticals as cards that stack as you scroll (replaces the pinned sideways scroll) */
+  .journey{height:auto;padding:var(--s4) 0 var(--s2)}
+  .pin{display:none}
+  .mcards{display:block;padding:0 14px}
+  .mcard{position:sticky;top:calc(78px + var(--i) * 12px);margin:0 0 14svh;padding:22px 20px 24px;
+    background:var(--paper-hi) url(/assets/paper.webp) repeat;border:1.3px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow),0 -10px 28px rgba(10,54,30,.07);transform-origin:50% 0;will-change:transform}
+  .mcard:last-child{margin-bottom:0}
+  .mc-n{margin:0 0 8px!important;font-style:italic;font-size:15px;opacity:.85}
+  .mcard h2{margin:0;font-weight:700;font-size:25px;line-height:1.1}
+  .mart{display:block;width:100%;height:auto;margin:12px 0 10px;overflow:hidden}
+  .mp{font-size:15.5px;line-height:1.42}
+  .mclip{transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.8s cubic-bezier(.45,0,.2,1) .1s}
+  .mcard.in .mclip{transform:scaleX(1)}
+  .cpop{opacity:0;transform:translateY(24px);transition:opacity .8s ease .3s,transform 1s var(--ease) .3s}
+  .mcard.in .cpop{opacity:1;transform:none}
   .num{padding:6px 9px}
 
   /* sections */
@@ -346,4 +364,5 @@ img{max-width:100%}
   .root *{animation:none!important;transition:none!important}
   .hl,.ld,.dv{stroke-dasharray:none}
   .pop,.tx,.rv,.mtext .mt.on{opacity:1;transform:none}
+  .mclip{transform:none}.cpop{opacity:1;transform:none}
 }
